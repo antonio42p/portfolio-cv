@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio Profissional | Antonio P. Carvalho</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'], // Adicionado para o relógio
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Fontes Modernas -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6, .font-heading { font-family: 'Montserrat', sans-serif; }
+        
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #0ea5e9, #6366f1);
+        }
+
+        /* Animação suave para o relógio */
+        .clock-digit {
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-700 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- NAV -->
+    <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 fixed w-full top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 h-16 flex justify-between items-center">
+            
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-heading font-bold text-slate-800 tracking-tighter shrink-0">
+                AP<span class="text-brand-600">.</span>
+            </a>
+            
+            <!-- Menu Desktop & Utilitários -->
+            <div class="hidden md:flex items-center gap-8">
+                <!-- Links -->
+                <div class="flex space-x-6 text-sm font-medium text-slate-600">
+                    <a href="#sobre" class="hover:text-brand-600 transition-colors" data-i18n="nav.about">Sobre</a>
+                    <a href="#servicos" class="hover:text-brand-600 transition-colors" data-i18n="nav.services">Serviços</a>
+                    <a href="#portfolio" class="hover:text-brand-600 transition-colors" data-i18n="nav.projects">Projetos</a>
+                    <a href="https://eap42.blog" target="_blank" class="hover:text-brand-600 transition-colors flex items-center gap-1">
+                        Blog <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </a>
+                    <a href="#experiencia" class="hover:text-brand-600 transition-colors" data-i18n="nav.career">Trajetória</a>
+                </div>
+
+                <!-- Separator -->
+                <div class="h-4 w-px bg-slate-200"></div>
+
+                <!-- Relógio & Idioma -->
+                <div class="flex items-center gap-4">
+                    <!-- Relógio Dinâmico -->
+                    <div id="dynamic-clock" class="font-mono text-sm text-brand-600 font-medium bg-brand-50 px-2 py-1 rounded">
+                        00:00:00
+                    </div>
+
+                    <!-- Switcher de Idioma -->
+                    <div class="flex text-xs font-bold gap-2">
+                        <button onclick="changeLanguage('pt')" class="hover:text-brand-600 transition-colors lang-btn" data-lang="pt">PT</button>
+                        <span class="text-slate-300">|</span>
+                        <button onclick="changeLanguage('en')" class="hover:text-brand-600 transition-colors lang-btn text-slate-400" data-lang="en">EN</button>
+                    </div>
+
+                    <a href="#contato" class="px-4 py-2 bg-slate-900 text-white rounded-full hover:bg-brand-600 transition-colors text-sm font-medium" data-i18n="nav.contact">Contato</a>
+                </div>
+            </div>
+
+            <!-- Menu Mobile Button -->
+            <button class="md:hidden text-slate-800 p-2" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu (Simples) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 p-4 absolute w-full shadow-lg">
+             <div class="flex flex-col space-y-4 text-center">
+                <a href="#sobre" class="text-slate-600" data-i18n="nav.about">Sobre</a>
+                <a href="#servicos" class="text-slate-600" data-i18n="nav.services">Serviços</a>
+                <a href="#portfolio" class="text-slate-600" data-i18n="nav.projects">Projetos</a>
+                <a href="#experiencia" class="text-slate-600" data-i18n="nav.career">Trajetória</a>
+                <div class="flex justify-center gap-4 pt-4 border-t border-slate-100">
+                    <button onclick="changeLanguage('pt')" class="font-bold text-brand-600">PT</button>
+                    <button onclick="changeLanguage('en')" class="font-bold text-slate-400">EN</button>
+                </div>
+             </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="pt-32 pb-20 lg:pt-48 lg:pb-32 container mx-auto px-6">
+        <div class="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-20">
+            <div class="lg:w-1/2 text-center lg:text-left">
+                <div class="inline-block px-3 py-1 mb-4 text-xs font-semibold tracking-wider text-brand-600 uppercase bg-brand-50 rounded-full" data-i18n="hero.badge">
+                    Desenvolvedor & Linguista
+                </div>
+                <h1 class="text-4xl lg:text-6xl font-bold text-slate-900 leading-tight mb-6">
+                    <span data-i18n="hero.title1">Tecnologia com</span> <br>
+                    <span class="text-gradient" data-i18n="hero.title2">Precisão Humana.</span>
+                </h1>
+                <p class="text-lg text-slate-600 mb-8 leading-relaxed max-w-xl mx-auto lg:mx-0" data-i18n="hero.desc">
+                    Unindo a lógica da <strong>Análise de Sistemas</strong> à clareza das <strong>Letras</strong>. Construo software robusto e comunico ideias complexas com eficiência.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="#portfolio" class="px-8 py-3 bg-brand-600 text-white font-semibold rounded-lg hover:bg-brand-700 transition shadow-lg shadow-brand-500/30" data-i18n="hero.btn_projects">
+                        Ver Projetos
+                    </a>
+                    <a href="#contato" class="px-8 py-3 bg-white text-slate-700 font-semibold rounded-lg border border-slate-300 hover:bg-slate-50 transition" data-i18n="hero.btn_contact">
+                        Fale Comigo
+                    </a>
+                </div>
+                
+                <!-- Social Icons -->
+                <div class="mt-8 flex justify-center lg:justify-start gap-6 text-slate-400">
+                    <a href="https://github.com/antonio42p" class="hover:text-slate-800 transition"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.285 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></a>
+                    <a href="https://www.linkedin.com/in/antoniopauloac/" class="hover:text-blue-700 transition"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                </div>
+            </div>
+
+            <div class="lg:w-1/2 flex justify-center lg:justify-end relative">
+                <div class="absolute -inset-4 bg-brand-100 rounded-full blur-2xl opacity-50 z-0"></div>
+                <img src="https://github.com/antonio42p.png" alt="Antonio Carvalho" class="relative z-10 w-64 h-64 lg:w-80 lg:h-80 rounded-full object-cover border-8 border-white shadow-2xl">
+            </div>
+        </div>
+    </header>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="bg-white py-20">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl font-heading font-bold text-slate-900 mb-6" data-i18n="about.title">Perfil Híbrido</h2>
+                <p class="text-lg text-slate-600 leading-relaxed" data-i18n="about.desc">
+                    Minha carreira é definida pela <span class="text-brand-600 font-semibold">convergência</span>. Como desenvolvedor, busco a elegância do código limpo e arquiteturas escaláveis. Como linguista, entendo que toda tecnologia serve, em última instância, à comunicação humana. Essa dualidade me permite criar produtos que não apenas funcionam, mas que fazem sentido para quem os usa.
+                </p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
+                    <div class="p-4 bg-slate-50 rounded-lg">
+                        <span class="block text-2xl font-bold text-brand-600">Java</span>
+                        <span class="text-sm text-slate-500">Spring Boot</span>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-lg">
+                        <span class="block text-2xl font-bold text-brand-600">Python</span>
+                        <span class="text-sm text-slate-500" data-i18n="about.automation">Automação</span>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-lg">
+                        <span class="block text-2xl font-bold text-brand-600" data-i18n="about.lang_en">Inglês</span>
+                        <span class="text-sm text-slate-500" data-i18n="about.prof_c2">Proficiência C2</span>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-lg">
+                        <span class="block text-2xl font-bold text-brand-600" data-i18n="about.text">Texto</span>
+                        <span class="text-sm text-slate-500" data-i18n="about.review">Revisão Técnica</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos" class="py-20 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-heading font-bold text-slate-900 mb-12 text-center" data-i18n="services.title">Áreas de Atuação</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3" data-i18n="services.dev_title">Desenvolvimento de Software</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-grow" data-i18n="services.dev_desc">
+                        Criação de aplicações web robustas e APIs REST. Foco em código limpo e arquitetura resiliente utilizando Java (Spring), Python e JavaScript.
+                    </p>
+                    <ul class="text-sm text-slate-500 space-y-2">
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>Web Apps & APIs</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span><span data-i18n="services.dev_desktop">Automação Desktop</span></li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span><span data-i18n="services.dev_integration">Integração de Sistemas</span></li>
+                    </ul>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3" data-i18n="services.eng_title">Consultoria em Inglês</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-grow" data-i18n="services.eng_desc">
+                        Ensino personalizado (C2) e Inglês Técnico (Tech English). Metodologia baseada na série SPEAKOUT (Pearson/BBC) e preparação para TOEFL/IELTS.
+                    </p>
+                    <ul class="text-sm text-slate-500 space-y-2">
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-emerald-500 rounded-full mr-2"></span>English for Tech</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-emerald-500 rounded-full mr-2"></span>Preparatório IELTS/TOEFL</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-emerald-500 rounded-full mr-2"></span><span data-i18n="services.eng_adv">Conversação Avançada</span></li>
+                    </ul>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3" data-i18n="services.rev_title">Revisão Acadêmica</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-grow" data-i18n="services.rev_desc">
+                        Suporte metodológico e revisão textual para graduação e pós-graduação. Estruturação de TCCs, artigos e dissertações conforme normas ABNT.
+                    </p>
+                    <ul class="text-sm text-slate-500 space-y-2">
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-purple-500 rounded-full mr-2"></span><span data-i18n="services.rev_abnt">Normatização ABNT</span></li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-purple-500 rounded-full mr-2"></span><span data-i18n="services.rev_mentoring">Mentoria Metodológica</span></li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-purple-500 rounded-full mr-2"></span>Copydesk & Revisão</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFÓLIO -->
+    <section id="portfolio" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-heading font-bold text-slate-900 mb-4 text-center" data-i18n="projects.title">Projetos em Destaque</h2>
+            <p class="text-center text-slate-500 mb-12 max-w-2xl mx-auto" data-i18n="projects.subtitle">
+                Soluções desenvolvidas para resolver problemas reais no setor público e privado.
+            </p>
+
+            <div class="space-y-12">
+                
+                <!-- Projeto 1: E-PDA -->
+                <div class="flex flex-col md:flex-row gap-8 items-start border-b border-slate-100 pb-12">
+                    <div class="md:w-1/2 bg-slate-100 rounded-xl overflow-hidden shadow-inner group">
+                         <img src="https://live.staticflickr.com/65535/54917450676_9e90f9e1ee_b.jpg" alt="E-PDA" class="w-full h-auto object-cover transform group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="md:w-1/2">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="px-3 py-1 bg-slate-800 text-white text-xs font-bold uppercase rounded">Desktop App</span>
+                            <span class="px-3 py-1 bg-red-100 text-red-700 text-xs font-bold uppercase rounded border border-red-200" data-i18n="tags.private">Privado</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-3" data-i18n="projects.epda_title">E-PDA: Gestão de Dispensação</h3>
+                        <p class="text-slate-600 text-justify mb-4" data-i18n="projects.epda_desc">
+                            Sistema robusto para gerenciamento do Programa de Dispensação Administrativa em polos de saúde. Controla agendamentos, emissão de carteirinhas de diabetes, LME e estoque.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-sm text-slate-500 font-mono">
+                            <span class="bg-slate-100 px-2 py-1 rounded">Java/Python</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded">SQL</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded">Intranet</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 2: Gerador de Cartão -->
+                <div class="flex flex-col md:flex-row-reverse gap-8 items-start border-b border-slate-100 pb-12">
+                    <div class="md:w-1/2 bg-slate-100 rounded-xl overflow-hidden shadow-inner group">
+                        <img src="https://live.staticflickr.com/65535/54917667658_11ea960079_b.jpg" alt="Gerador de Cartão" class="w-full h-auto object-cover transform group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="md:w-1/2">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="px-3 py-1 bg-slate-800 text-white text-xs font-bold uppercase rounded">Web Tool</span>
+                            <span class="px-3 py-1 bg-red-100 text-red-700 text-xs font-bold uppercase rounded border border-red-200" data-i18n="tags.gov_private">Gov / Privado</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-3" data-i18n="projects.card_title">Gerador de Cartão (NASF)</h3>
+                        <p class="text-slate-600 text-justify mb-4" data-i18n="projects.card_desc">
+                            Solução web para padronizar e agilizar a emissão de cartões de agendamento para pacientes diabéticos na Prefeitura de São Gonçalo. Reduziu drasticamente o tempo de atendimento na farmácia.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-sm text-slate-500 font-mono">
+                            <span class="bg-slate-100 px-2 py-1 rounded">HTML5</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded">Javascript</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded">DOM Print API</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 3: Phytomed -->
+                <div class="flex flex-col md:flex-row gap-8 items-start border-b border-slate-100 pb-12">
+                    <div class="md:w-1/2 bg-slate-100 rounded-xl overflow-hidden shadow-inner group">
+                        <img src="https://live.staticflickr.com/65535/54917753220_d6e5b1e8c7_b.jpg" alt="Phytomed" class="w-full h-auto object-cover transform group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="md:w-1/2">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="px-3 py-1 bg-slate-800 text-white text-xs font-bold uppercase rounded">SPA</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-bold uppercase rounded border border-green-200">Open Source</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-3">Phytomed</h3>
+                        <p class="text-slate-600 text-justify mb-4" data-i18n="projects.phytomed_desc">
+                            Ferramenta inteligente de auxílio à prescrição fitoterápica. Guia o profissional de saúde através de um fluxo de decisão clínica para gerar receitas eletrônicas padronizadas.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-sm text-slate-500 font-mono">
+                            <span class="bg-slate-100 px-2 py-1 rounded">Vanilla JS</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded">SPA Architecture</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded">UX Design</span>
+                        </div>
+                         <div class="mt-6">
+                            <a href="https://github.com/antonio42p" target="_blank" class="text-brand-600 hover:text-brand-800 font-semibold inline-flex items-center" data-i18n="projects.view_code">
+                                Ver código no GitHub <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 4: Estação AP42 -->
+                <div class="flex flex-col md:flex-row-reverse gap-8 items-start">
+                    <!-- Painel Visual -->
+                    <div class="md:w-1/2 bg-gradient-to-br from-purple-50 to-indigo-50 rounded-xl overflow-hidden shadow-inner flex flex-col items-center justify-center h-64 border border-slate-100 group">
+                        <div class="flex gap-6 group-hover:scale-110 transition-transform duration-500">
+                             <!-- Ícones -->
+                            <svg class="w-16 h-16 text-indigo-300" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0H5C2.239 0 0 2.239 0 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5V5c0-2.761-2.238-5-5-5zm-7 20H5c-.604 0-1.164-.135-1.662-.375.467-.282 1.011-.458 1.662-.458h7v.833zm0-2.5H5c-1.381 0-2.5.86-2.5 2.031V5c0-1.381 1.119-2.5 2.5-2.5h7v15zm7 1.667h-5V17.5h5c1.381 0 2.5 1.119 2.5 2.5s-1.119 2.5-2.5 2.5v-.833zM21.5 17.5c0-1.171-1.119-2.031-2.5-2.031h-5V2.5h5c1.381 0 2.5 1.119 2.5 2.5v12.5z"/></svg>
+                            <svg class="w-16 h-16 text-indigo-400" fill="currentColor" viewBox="0 0 24 24"><path d="M22 2H2C.9 2 0 2.9 0 4v16c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM4 6h2v2H4V6zm0 4h2v2H4v-2zm0 4h2v2H4v-2zm16 4h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V6h2v2zM9 18V6h6v12H9z"/></svg>
+                        </div>
+                        <p class="mt-4 text-indigo-900/50 font-heading font-semibold tracking-widest text-sm uppercase" data-i18n="projects.ap42_visual">Cultura & Insights</p>
+                    </div>
+                    
+                    <div class="md:w-1/2">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="px-3 py-1 bg-slate-800 text-white text-xs font-bold uppercase rounded" data-i18n="tags.personal_blog">Blog Pessoal</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-700 text-xs font-bold uppercase rounded border border-purple-200" data-i18n="tags.reviews">Resenhas & Artigos</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-3">Estação AP42</h3>
+                        <p class="text-slate-600 text-justify mb-4" data-i18n="projects.ap42_desc">
+                            Um espaço dedicado à reflexão e crítica cultural. O blog reúne <strong>resenhas de filmes, livros</strong> e <strong>artigos livres</strong>, servindo como uma extensão do meu trabalho com linguagem e comunicação.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-sm text-slate-500 font-mono mb-4">
+                            <span class="bg-slate-100 px-2 py-1 rounded" data-i18n="tags.cinema">Cinema</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded" data-i18n="tags.literature">Literatura</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded" data-i18n="tags.critique">Crítica</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-4" data-i18n="projects.ap42_tech">
+                            * Plataforma desenvolvida em Hugo (Static Site Generator) e escrita em Markdown.
+                        </p>
+                        <div class="mt-2">
+                            <a href="https://eap42.blog" target="_blank" class="text-brand-600 hover:text-brand-800 font-semibold inline-flex items-center" data-i18n="projects.access_blog">
+                                Acessar Blog <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TRAJETÓRIA (TIMELINE) -->
+    <section id="experiencia" class="py-20 bg-slate-900 text-white">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-3xl font-heading font-bold mb-12 text-center text-white" data-i18n="career.title">Trajetória Profissional</h2>
+            
+            <div class="relative border-l border-slate-700 ml-3 md:ml-6 space-y-12">
+                
+                <!-- Item TI -->
+                <div class="relative pl-8 md:pl-12">
+                    <span class="absolute -left-1.5 md:-left-2 top-2 w-3 h-3 md:w-4 md:h-4 bg-brand-500 rounded-full border border-slate-900"></span>
+                    <h3 class="text-xl font-bold text-brand-400" data-i18n="career.dev_role">Desenvolvedor de Aplicações</h3>
+                    <span class="text-sm text-slate-400 block mb-2">Secretaria de Saúde de São Gonçalo</span>
+                    <p class="text-slate-300 text-sm leading-relaxed" data-i18n="career.dev_desc">
+                        Desenvolvimento full-stack de soluções internas (E-PDA, Gerador de Cartões) para otimização de processos do SUS e gestão de medicamentos.
+                    </p>
+                </div>
+
+                <!-- Item TI -->
+                <div class="relative pl-8 md:pl-12">
+                    <span class="absolute -left-1.5 md:-left-2 top-2 w-3 h-3 md:w-4 md:h-4 bg-brand-500 rounded-full border border-slate-900"></span>
+                    <h3 class="text-xl font-bold text-white" data-i18n="career.admin_role">Administração de TI</h3>
+                    <span class="text-sm text-slate-400 block mb-2">Z-Tech Endeavor</span>
+                    <p class="text-slate-300 text-sm leading-relaxed" data-i18n="career.admin_desc">
+                        Gestão completa de infraestrutura de TI, manutenção de redes e suporte técnico corporativo.
+                    </p>
+                </div>
+
+                <!-- Divisor Acadêmico -->
+                <div class="relative py-4">
+                     <span class="bg-slate-800 text-slate-300 px-3 py-1 text-xs rounded-full uppercase tracking-wider ml-6" data-i18n="career.edu_separator">Educação & Letras</span>
+                </div>
+
+                <!-- Item Docência -->
+                <div class="relative pl-8 md:pl-12">
+                    <span class="absolute -left-1.5 md:-left-2 top-2 w-3 h-3 md:w-4 md:h-4 bg-purple-500 rounded-full border border-slate-900"></span>
+                    <h3 class="text-xl font-bold text-white" data-i18n="career.teacher_role">Professor de Língua Inglesa</h3>
+                    <span class="text-sm text-slate-400 block mb-2">YES! Idiomas / FISK</span>
+                    <p class="text-slate-300 text-sm leading-relaxed" data-i18n="career.teacher_desc">
+                        Ensino de inglês com ênfase em Abordagem Comunicativa (CLT) e Método Estruturalista.
+                    </p>
+                </div>
+
+                 <!-- Item Revisão -->
+                 <div class="relative pl-8 md:pl-12">
+                    <span class="absolute -left-1.5 md:-left-2 top-2 w-3 h-3 md:w-4 md:h-4 bg-purple-500 rounded-full border border-slate-900"></span>
+                    <h3 class="text-xl font-bold text-white" data-i18n="career.reviewer_role">Revisor Técnico & Colaborador</h3>
+                    <span class="text-sm text-slate-400 block mb-2">ICMBio / Pref. Duque de Caxias</span>
+                    <p class="text-slate-300 text-sm leading-relaxed" data-i18n="career.reviewer_desc">
+                        Revisão de relatórios técnicos ambientais e elaboração de material didático para projetos educacionais.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Formação -->
+            <div class="mt-16 grid md:grid-cols-2 gap-6">
+                <div class="bg-slate-800 p-6 rounded-lg border border-slate-700">
+                    <p class="text-brand-400 text-xs uppercase font-bold mb-2" data-i18n="career.tech_edu_label">Tecnologia</p>
+                    <p class="font-bold text-lg text-white" data-i18n="career.tech_edu_degree">Análise e Desenv. de Sistemas</p>
+                    <p class="text-slate-400 text-sm">UNIASSELVI</p>
+                </div>
+                <div class="bg-slate-800 p-6 rounded-lg border border-slate-700">
+                    <p class="text-purple-400 text-xs uppercase font-bold mb-2" data-i18n="career.human_edu_label">Humanas</p>
+                    <p class="font-bold text-lg text-white" data-i18n="career.human_edu_degree">Letras (Português/Inglês)</p>
+                    <p class="text-slate-400 text-sm">ISAT</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="py-20 bg-slate-50">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <h2 class="text-3xl font-heading font-bold text-slate-900 mb-8 text-center" data-i18n="contact.title">Vamos Conversar?</h2>
+            
+            <div class="bg-white p-2 rounded-2xl shadow-lg border border-slate-200">
+                <!-- Google Forms Embed -->
+                <div class="bg-slate-50 rounded-xl overflow-hidden">
+                    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScwKdypHzcL5RFR3FmcHQ6GYnM0dAb4rkf9FdXwhIvRGdBUBA/viewform?embedded=true" width="100%" height="800" frameborder="0" marginheight="0" marginwidth="0">Carregando…</iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-12">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <span class="text-xl font-bold font-heading text-slate-800">AP.</span>
+                <p class="text-sm text-slate-500 mt-1">&copy; <span id="year"></span> Antonio P. Carvalho. <span data-i18n="footer.rights">Todos os direitos reservados.</span></p>
+            </div>
+            
+            <div class="flex gap-6">
+                <a href="https://www.linkedin.com/in/antoniopauloac/" class="text-slate-400 hover:text-blue-700 transition"><span class="sr-only">LinkedIn</span><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                <a href="https://github.com/antonio42p" class="text-slate-400 hover:text-slate-900 transition"><span class="sr-only">GitHub</span><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.165 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.03-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.84c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.026 2.747-1.026.546 1.379.202 2.398.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .267.18.577.688.48C19.135 20.165 22 16.418 22 12c0-5.523-4.477-10-10-10Z" clip-rule="evenodd" /></svg></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts: Traduções e Relógio -->
+    <script>
+        // 1. ATUALIZAR ANO DO FOOTER
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 2. RELÓGIO DINÂMICO
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('pt-BR', { hour12: false });
+            document.getElementById('dynamic-clock').textContent = timeString;
+        }
+        setInterval(updateClock, 1000);
+        updateClock(); // Iniciar imediatamente
+
+        // 3. SISTEMA DE TRADUÇÃO (I18N)
+        const translations = {
+            pt: {
+                "nav.about": "Sobre",
+                "nav.services": "Serviços",
+                "nav.projects": "Projetos",
+                "nav.career": "Trajetória",
+                "nav.contact": "Contato",
+                "hero.badge": "Desenvolvedor & Linguista",
+                "hero.title1": "Tecnologia com",
+                "hero.title2": "Precisão Humana.",
+                "hero.desc": "Unindo a lógica da <strong>Análise de Sistemas</strong> à clareza das <strong>Letras</strong>. Construo software robusto e comunico ideias complexas com eficiência.",
+                "hero.btn_projects": "Ver Projetos",
+                "hero.btn_contact": "Fale Comigo",
+                "about.title": "Perfil Híbrido",
+                "about.desc": "Minha carreira é definida pela <span class=\"text-brand-600 font-semibold\">convergência</span>. Como desenvolvedor, busco a elegância do código limpo e arquiteturas escaláveis. Como linguista, entendo que toda tecnologia serve, em última instância, à comunicação humana. Essa dualidade me permite criar produtos que não apenas funcionam, mas que fazem sentido para quem os usa.",
+                "about.automation": "Automação",
+                "about.lang_en": "Inglês",
+                "about.prof_c2": "Proficiência C2",
+                "about.text": "Texto",
+                "about.review": "Revisão Técnica",
+                "services.title": "Áreas de Atuação",
+                "services.dev_title": "Desenvolvimento de Software",
+                "services.dev_desc": "Criação de aplicações web robustas e APIs REST. Foco em código limpo e arquitetura resiliente utilizando Java (Spring), Python e JavaScript.",
+                "services.dev_desktop": "Automação Desktop",
+                "services.dev_integration": "Integração de Sistemas",
+                "services.eng_title": "Consultoria em Inglês",
+                "services.eng_desc": "Ensino personalizado (C2) e Inglês Técnico (Tech English). Metodologia baseada na série SPEAKOUT (Pearson/BBC) e preparação para TOEFL/IELTS.",
+                "services.eng_adv": "Conversação Avançada",
+                "services.rev_title": "Revisão Acadêmica",
+                "services.rev_desc": "Suporte metodológico e revisão textual para graduação e pós-graduação. Estruturação de TCCs, artigos e dissertações conforme normas ABNT.",
+                "services.rev_abnt": "Normatização ABNT",
+                "services.rev_mentoring": "Mentoria Metodológica",
+                "projects.title": "Projetos em Destaque",
+                "projects.subtitle": "Soluções desenvolvidas para resolver problemas reais no setor público e privado.",
+                "tags.private": "Privado",
+                "projects.epda_title": "E-PDA: Gestão de Dispensação",
+                "projects.epda_desc": "Sistema robusto para gerenciamento do Programa de Dispensação Administrativa em polos de saúde. Controla agendamentos, emissão de carteirinhas de diabetes, LME e estoque.",
+                "tags.gov_private": "Gov / Privado",
+                "projects.card_title": "Gerador de Cartão (NASF)",
+                "projects.card_desc": "Solução web para padronizar e agilizar a emissão de cartões de agendamento para pacientes diabéticos na Prefeitura de São Gonçalo. Reduziu drasticamente o tempo de atendimento na farmácia.",
+                "projects.phytomed_desc": "Ferramenta inteligente de auxílio à prescrição fitoterápica. Guia o profissional de saúde através de um fluxo de decisão clínica para gerar receitas eletrônicas padronizadas.",
+                "projects.view_code": "Ver código no GitHub",
+                "projects.ap42_visual": "Cultura & Insights",
+                "tags.personal_blog": "Blog Pessoal",
+                "tags.reviews": "Resenhas & Artigos",
+                "projects.ap42_desc": "Um espaço dedicado à reflexão e crítica cultural. O blog reúne <strong>resenhas de filmes, livros</strong> e <strong>artigos livres</strong>, servindo como uma extensão do meu trabalho com linguagem e comunicação.",
+                "tags.cinema": "Cinema",
+                "tags.literature": "Literatura",
+                "tags.critique": "Crítica",
+                "projects.ap42_tech": "* Plataforma desenvolvida em Hugo (Static Site Generator) e escrita em Markdown.",
+                "projects.access_blog": "Acessar Blog",
+                "career.title": "Trajetória Profissional",
+                "career.dev_role": "Desenvolvedor de Aplicações",
+                "career.dev_desc": "Desenvolvimento full-stack de soluções internas (E-PDA, Gerador de Cartões) para otimização de processos do SUS e gestão de medicamentos.",
+                "career.admin_role": "Administração de TI",
+                "career.admin_desc": "Gestão completa de infraestrutura de TI, manutenção de redes e suporte técnico corporativo.",
+                "career.edu_separator": "Educação & Letras",
+                "career.teacher_role": "Professor de Língua Inglesa",
+                "career.teacher_desc": "Ensino de inglês com ênfase em Abordagem Comunicativa (CLT) e Método Estruturalista.",
+                "career.reviewer_role": "Revisor Técnico & Colaborador",
+                "career.reviewer_desc": "Revisão de relatórios técnicos ambientais e elaboração de material didático para projetos educacionais.",
+                "career.tech_edu_label": "Tecnologia",
+                "career.tech_edu_degree": "Análise e Desenv. de Sistemas",
+                "career.human_edu_label": "Humanas",
+                "career.human_edu_degree": "Letras (Português/Inglês)",
+                "contact.title": "Vamos Conversar?",
+                "footer.rights": "Todos os direitos reservados."
+            },
+            en: {
+                "nav.about": "About",
+                "nav.services": "Services",
+                "nav.projects": "Projects",
+                "nav.career": "Career",
+                "nav.contact": "Contact",
+                "hero.badge": "Developer & Linguist",
+                "hero.title1": "Technology with",
+                "hero.title2": "Human Precision.",
+                "hero.desc": "Uniting the logic of <strong>Systems Analysis</strong> with the clarity of <strong>Letters</strong>. I build robust software and communicate complex ideas efficiently.",
+                "hero.btn_projects": "View Projects",
+                "hero.btn_contact": "Contact Me",
+                "about.title": "Hybrid Profile",
+                "about.desc": "My career is defined by <span class=\"text-brand-600 font-semibold\">convergence</span>. As a developer, I seek the elegance of clean code and scalable architectures. As a linguist, I understand that all technology ultimately serves human communication. This duality allows me to create products that not only work but make sense to those who use them.",
+                "about.automation": "Automation",
+                "about.lang_en": "English",
+                "about.prof_c2": "C2 Proficiency",
+                "about.text": "Text",
+                "about.review": "Technical Review",
+                "services.title": "Areas of Expertise",
+                "services.dev_title": "Software Development",
+                "services.dev_desc": "Creation of robust web applications and REST APIs. Focus on clean code and resilient architecture using Java (Spring), Python, and JavaScript.",
+                "services.dev_desktop": "Desktop Automation",
+                "services.dev_integration": "System Integration",
+                "services.eng_title": "English Consulting",
+                "services.eng_desc": "Personalized teaching (C2) and Tech English. Methodology based on the SPEAKOUT (Pearson/BBC) series and preparation for TOEFL/IELTS.",
+                "services.eng_adv": "Advanced Conversation",
+                "services.rev_title": "Academic Review",
+                "services.rev_desc": "Methodological support and textual review for undergraduate and graduate studies. Structuring of TCCs, articles, and dissertations according to ABNT standards.",
+                "services.rev_abnt": "ABNT Standardization",
+                "services.rev_mentoring": "Methodological Mentoring",
+                "projects.title": "Featured Projects",
+                "projects.subtitle": "Solutions developed to solve real-world problems in the public and private sectors.",
+                "tags.private": "Private",
+                "projects.epda_title": "E-PDA: Dispensing Management",
+                "projects.epda_desc": "Robust system for managing the Administrative Dispensing Program in health centers. Controls scheduling, diabetes ID card issuance, LME, and stock.",
+                "tags.gov_private": "Gov / Private",
+                "projects.card_title": "Card Generator (NASF)",
+                "projects.card_desc": "Web solution to standardize and streamline the issuance of scheduling cards for diabetic patients in São Gonçalo City Hall. Drastically reduced service time at the pharmacy.",
+                "projects.phytomed_desc": "Intelligent tool for phytotherapeutic prescription aid. Guides healthcare professionals through a clinical decision flow to generate standardized electronic prescriptions.",
+                "projects.view_code": "View code on GitHub",
+                "projects.ap42_visual": "Culture & Insights",
+                "tags.personal_blog": "Personal Blog",
+                "tags.reviews": "Reviews & Articles",
+                "projects.ap42_desc": "A space dedicated to cultural reflection and criticism. The blog gathers <strong>movie reviews, books</strong>, and <strong>free articles</strong>, serving as an extension of my work with language and communication.",
+                "tags.cinema": "Cinema",
+                "tags.literature": "Literature",
+                "tags.critique": "Critique",
+                "projects.ap42_tech": "* Platform developed in Hugo (Static Site Generator) and written in Markdown.",
+                "projects.access_blog": "Access Blog",
+                "career.title": "Professional Journey",
+                "career.dev_role": "Application Developer",
+                "career.dev_desc": "Full-stack development of internal solutions (E-PDA, Card Generator) to optimize SUS processes and medication management.",
+                "career.admin_role": "IT Administration",
+                "career.admin_desc": "Complete management of IT infrastructure, network maintenance, and corporate technical support.",
+                "career.edu_separator": "Education & Letters",
+                "career.teacher_role": "English Teacher",
+                "career.teacher_desc": "English teaching with an emphasis on Communicative Language Teaching (CLT) and Structuralist Method.",
+                "career.reviewer_role": "Technical Reviewer & Collaborator",
+                "career.reviewer_desc": "Review of technical environmental reports and preparation of didactic material for educational projects.",
+                "career.tech_edu_label": "Technology",
+                "career.tech_edu_degree": "Systems Analysis & Dev.",
+                "career.human_edu_label": "Humanities",
+                "career.human_edu_degree": "Letters (Port/Eng)",
+                "contact.title": "Let's Talk?",
+                "footer.rights": "All rights reserved."
+            }
+        };
+
+        function changeLanguage(lang) {
+            // Atualizar textos
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    // Se o texto original contém HTML (ex: <strong>), usamos innerHTML
+                    if (translations[lang][key].includes('<')) {
+                        element.innerHTML = translations[lang][key];
+                    } else {
+                        element.textContent = translations[lang][key];
+                    }
+                }
+            });
+
+            // Atualizar estilo dos botões
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                if (btn.getAttribute('data-lang') === lang) {
+                    btn.classList.remove('text-slate-400');
+                    btn.classList.add('text-brand-600', 'underline');
+                } else {
+                    btn.classList.add('text-slate-400');
+                    btn.classList.remove('text-brand-600', 'underline');
+                }
+            });
+        }
+
+        // Inicializar com Português
+        changeLanguage('pt');
+
+    </script>
+</body>
+</html>
